@@ -33,44 +33,55 @@ type (
 )
 
 const (
-	// requires maintenance updates (last Mar24)
+	// requires maintenance updates (last Dec26)
+	// TODO: gp3a/io2a entries are stubs; implementation incomplete
 	defaultEBSRates = `[
 		{"Rg":"us-east-1",	"T":"gp2",		"SZ":0.1,	"IO":0},
 		{"Rg":"us-east-1",	"T":"gp3",		"SZ":0.08,	"IO":0.005},
+		{"Rg":"us-east-1",	"T":"gp3a",		"SZ":0.06,	"IO":0.005},
 		{"Rg":"us-east-1",	"T":"io1",		"SZ":0.125,	"IO":0.065},
 		{"Rg":"us-east-1",	"T":"io2",		"SZ":0.125,	"IO":0.065},
+		{"Rg":"us-east-1",	"T":"io2a",		"SZ":0.09,	"IO":0.065},
 		{"Rg":"us-east-1",	"T":"st1",		"SZ":0.045,	"IO":0},
 		{"Rg":"us-east-1",	"T":"standard",	"SZ":0.045,	"IO":0},
 		{"Rg":"us-east-1",	"T":"sc1",		"SZ":0.015,	"IO":0},
 
 		{"Rg":"us-west-1",	"T":"gp2",		"SZ":0.12,	"IO":0},
 		{"Rg":"us-west-1",	"T":"gp3",		"SZ":0.096,	"IO":0.006},
+		{"Rg":"us-west-1",	"T":"gp3a",		"SZ":0.072,	"IO":0.006},
 		{"Rg":"us-west-1",	"T":"io1",		"SZ":0.138,	"IO":0.072},
 		{"Rg":"us-west-1",	"T":"io2",		"SZ":0.138,	"IO":0.072},
+		{"Rg":"us-west-1",	"T":"io2a",		"SZ":0.108,	"IO":0.072},
 		{"Rg":"us-west-1",	"T":"st1",		"SZ":0.054,	"IO":0},
 		{"Rg":"us-west-1",	"T":"standard",	"SZ":0.054,	"IO":0},
 		{"Rg":"us-west-1",	"T":"sc1",		"SZ":0.018,	"IO":0},
 
 		{"Rg":"eu-west-1",	"T":"gp2",		"SZ":0.11,	"IO":0},
 		{"Rg":"eu-west-1",	"T":"gp3",		"SZ":0.088,	"IO":0.0055},
+		{"Rg":"eu-west-1",	"T":"gp3a",		"SZ":0.066,	"IO":0.0055},
 		{"Rg":"eu-west-1",	"T":"io1",		"SZ":0.138,	"IO":0.072},
 		{"Rg":"eu-west-1",	"T":"io2",		"SZ":0.138,	"IO":0.072},
+		{"Rg":"eu-west-1",	"T":"io2a",		"SZ":0.099,	"IO":0.072},
 		{"Rg":"eu-west-1",	"T":"st1",		"SZ":0.05,	"IO":0},
 		{"Rg":"eu-west-1",	"T":"standard",	"SZ":0.05,	"IO":0},
 		{"Rg":"eu-west-1",	"T":"sc1",		"SZ":0.0168,	"IO":0},
 
 		{"Rg":"eu-west-2",	"T":"gp2",		"SZ":0.116,	"IO":0},
 		{"Rg":"eu-west-2",	"T":"gp3",		"SZ":0.0928,	"IO":0.0058},
+		{"Rg":"eu-west-2",	"T":"gp3a",		"SZ":0.0696,	"IO":0.0058},
 		{"Rg":"eu-west-2",	"T":"io1",		"SZ":0.145,	"IO":0.076},
 		{"Rg":"eu-west-2",	"T":"io2",		"SZ":0.145,	"IO":0.076},
+		{"Rg":"eu-west-2",	"T":"io2a",		"SZ":0.1044,	"IO":0.076},
 		{"Rg":"eu-west-2",	"T":"st1",		"SZ":0.053,	"IO":0},
 		{"Rg":"eu-west-2",	"T":"standard",	"SZ":0.053,	"IO":0},
 		{"Rg":"eu-west-2",	"T":"sc1",		"SZ":0.0174,	"IO":0},
 
 		{"Rg":"eu-central-1",	"T":"gp2",		"SZ":0.119,	"IO":0},
 		{"Rg":"eu-central-1",	"T":"gp3",		"SZ":0.0952,	"IO":0.006},
+		{"Rg":"eu-central-1",	"T":"gp3a",		"SZ":0.0714,	"IO":0.006},
 		{"Rg":"eu-central-1",	"T":"io1",		"SZ":0.149,	"IO":0.078},
 		{"Rg":"eu-central-1",	"T":"io2",		"SZ":0.149,	"IO":0.078},
+		{"Rg":"eu-central-1",	"T":"io2a",		"SZ":0.1071,	"IO":0.078},
 		{"Rg":"eu-central-1",	"T":"st1",		"SZ":0.054,	"IO":0},
 		{"Rg":"eu-central-1",	"T":"standard",	"SZ":0.054,	"IO":0},
 		{"Rg":"eu-central-1",	"T":"sc1",		"SZ":0.018,	"IO":0}
