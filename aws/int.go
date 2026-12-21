@@ -105,7 +105,7 @@ const (
 		{"Rg":"eu-central-1",	"T":"archive",	"SZ":0.0135}
 	]`
 
-	// requires maintenance updates (last 29Sep26 including Mac, serverless & other DB patches)
+	// requires maintenance updates (last 21Dec26 including Mac, serverless & other DB patches)
 	// terms ("Tm") should exclude "RI" prefixes
 	defaultRates = `[
 		{"Rg":"us-east-1","T":"mac1.metal","P":"Lin","Tm":"OD","R":1.083},
@@ -116,6 +116,7 @@ const (
 		{"Rg":"ap-southeast-2","T":"g6.4xlarge","P":"Lin","Tm":"OD","R":1.72042},
 		{"Rg":"ap-southeast-2","T":"g6.xlarge","P":"Lin","Tm":"OD","R":1.0464},
 		{"Rg":"us-east-1","T":"m8in.xlarge","P":"Lin","Tm":"OD","R":0.33416},
+		{"Rg":"us-east-1","T":"r8ib.4xlarge","P":"SQLs","Tm":"OD","R":4.3296},
 
 		{"Rg":"us-east-1","T":"db.t3.micro","P":"SQLx","Tm":"OD","R":0.022},
 		{"Rg":"us-east-1","T":"db.t3.medium","P":"DOC","Tm":"OD","R":0.078},
@@ -138,6 +139,7 @@ const (
 		{"Rg":"us-east-1","T":"db.m8gd.large","P":"PSQL","Tm":"OD","R":0.1976},
 		{"Rg":"us-east-1","T":"db.m8gd.large","P":"PSQL","Tm":"OD","R":0.3952},
 		{"Rg":"eu-west-2","T":"db.m8gd.large","P":"PSQL","Tm":"OD","R":0.24},
+		{"Rg":"ca-central-1","T":"db.m8gd.large","P":"PSQL","Tm":"OD","R":0.228},
 		{"Rg":"ap-southeast-2","T":"db.m8gd.large","P":"PSQL","Tm":"OD","R":0.293},
 
 		{"Rg":"us-east-1","T":"db.r5.large","P":"DOC","Tm":"OD","R":0.277},
@@ -152,6 +154,7 @@ const (
 		{"Rg":"eu-central-1","T":"db.r5.2xlarge","P":"DOC","Tm":"OD","R":1.336},
 		{"Rg":"eu-central-1","T":"db.r5.4xlarge","P":"DOC","Tm":"OD","R":2.672},
 		{"Rg":"ap-southeast-2","T":"db.r5.large","P":"DOC","Tm":"OD","R":0.334},
+		{"Rg":"ap-southeast-2","T":"db.r8i.large","P":"ORLs2","Tm":"OD","R":0.555},
 		{"Rg":"eu-west-2","T":"db.r5.2xlarge","P":"DOC","Tm":"OD","R":1.43},
 		{"Rg":"eu-west-2","T":"db.r5b.4xlarge","P":"MSQL","Tm":"OD","R":2.8},
 		{"Rg":"eu-west-2","T":"db.r5b.12xlarge","P":"SQLe","Tm":"OD","R":31.7304},
