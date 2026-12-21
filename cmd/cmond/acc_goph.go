@@ -288,31 +288,36 @@ func ebsawsInsert(acc *modAcc, item map[string]string, now int) {
 		Region: reg,
 		Typ:    vol.Typ,
 	}, float32(0)
-	r := work.rates.Lookup(&k)
-	if r == nil {
+	if r := work.rates.Lookup(&k); r == nil {
 		logE.Printf("no EBS rate found for %v in %v", k.Typ, reg)
-	}
-	switch vol.State = item["state"]; vol.State {
-	case "in-use":
-		if vol.Active == nil || vol.Last > vol.Active[len(vol.Active)-1] {
-			vol.Active = append(vol.Active, now, now)
-		} else {
-			vol.Active[len(vol.Active)-1] = now
-		}
-		fallthrough
-	case "available":
-		switch vol.Typ {
-		case "gp3":
-			if vol.IOPS > 3000 {
-				vol.Rate, c = (r.SZrate*float32(vol.GiB)+r.IOrate*float32(vol.IOPS-3000))*settings.AWS.UsageAdj, vol.Rate*float32(dur)/3600
+		vol.Rate = 0
+	} else {
+		switch vol.State = item["state"]; vol.State {
+		case "in-use":
+			if vol.Active == nil || vol.Last > vol.Active[len(vol.Active)-1] {
+				vol.Active = append(vol.Active, now, now)
 			} else {
-				vol.Rate, c = r.SZrate*float32(vol.GiB)*settings.AWS.UsageAdj, vol.Rate*float32(dur)/3600
+				vol.Active[len(vol.Active)-1] = now
+			}
+			fallthrough
+		case "available":
+			switch vol.Typ {
+			case "gp3":
+				if vol.IOPS > 3000 {
+					vol.Rate, c = (r.SZrate*float32(vol.GiB)+r.IOrate*float32(vol.IOPS-3000))*settings.AWS.UsageAdj, vol.Rate*float32(dur)/3600
+				} else {
+					vol.Rate, c = r.SZrate*float32(vol.GiB)*settings.AWS.UsageAdj, vol.Rate*float32(dur)/3600
+				}
+			case "gp3a": // TODO: handle gp3 adaptive volumes
+				fallthrough
+			case "io2a": // TODO: handle io2 adaptive volumes
+				fallthrough
+			default:
+				vol.Rate, c = (r.SZrate*float32(vol.GiB)+r.IOrate*float32(vol.IOPS))*settings.AWS.UsageAdj, vol.Rate*float32(dur)/3600
 			}
 		default:
-			vol.Rate, c = (r.SZrate*float32(vol.GiB)+r.IOrate*float32(vol.IOPS))*settings.AWS.UsageAdj, vol.Rate*float32(dur)/3600
+			vol.Rate = 0
 		}
-	default:
-		vol.Rate = 0
 	}
 	if c > 0 {
 		u := uint64(vol.GiB * dur)
